@@ -3,7 +3,7 @@ import globals from "globals";
 
 export default [
   {
-    ignores: [".github/", ".pre-commit-config.yaml"],
+    ignores: [".github/**", ".pre-commit-config.yaml"],
   },
   github.getFlatConfigs().recommended,
   ...github.getFlatConfigs().typescript,
