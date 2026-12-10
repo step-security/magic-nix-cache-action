@@ -1,0 +1,1 @@
+# magic-nix-cache-action
