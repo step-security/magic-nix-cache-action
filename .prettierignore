@@ -1,2 +1,4 @@
 dist
 package-lock.json
+.github/
+.pre-commit-config.yaml

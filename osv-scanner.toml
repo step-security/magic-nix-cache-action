@@ -1,0 +1,7 @@
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "ReDoS in minimatch requires attacker-controlled glob patterns. This action does not accept glob patterns as input; all patterns are generated internally from filesystem paths controlled by the GitHub Actions runtime."
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+reason = "ReDoS in minimatch requires attacker-controlled glob patterns. This action does not accept glob patterns as input; all patterns are generated internally from filesystem paths controlled by the GitHub Actions runtime."
