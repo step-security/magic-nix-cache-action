@@ -14,10 +14,6 @@ In your workflow, add our [GitHub Action][action] after installing Nix, like thi
 
 See [Usage](#usage) for a detailed example.
 
-> [!NOTE]
->
-> You can upgrade to [FlakeHub Cache][flakehub-cache] and get **one month free** using the coupon code **`FHC`**.
-
 ## Why use the Magic Nix Cache?
 
 Magic Nix Cache uses the GitHub Actions [built-in cache][gha-cache] to share builds between workflow runs, and has many advantages over alternatives.
@@ -34,7 +30,6 @@ Magic Nix Cache uses the GitHub Actions [built-in cache][gha-cache] to share bui
 >
 > The Magic Nix Cache doesn't offer a publicly available cache.
 > This means the cache is only usable in CI.
-> Use [FlakeHub Cache][cache] if you want to [share Nix builds][z2ncache] with users outside of CI.
 
 ## Usage
 
@@ -120,16 +115,5 @@ cat action.yml| nix run nixpkgs#yq-go -- '[[ "Parameter", "Description", "Requir
 | `use-gha-cache`             | Whether to upload build results to the GitHub Actions cache.                                                    |          | true                                                     |
 
 [action]: https://github.com/step-security/magic-nix-cache-action
-[attic]: https://github.com/zhaofengli/attic
-[cache]: https://flakehub.com/cache
-[colmena]: https://github.com/zhaofengli/colmena
-[detsys]: https://determinate.systems
-[flakehub-cache]: https://flakehub.com/cache
 [gha-cache]: https://docs.github.com/en/rest/actions/cache
-[installer]: https://github.com/DeterminateSystems/nix-installer/
-[privacy]: https://determinate.systems/policies/privacy
 [semantics]: https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows#restrictions-for-accessing-a-cache
-[telemetry]: https://github.com/DeterminateSystems/magic-nix-cache/blob/main/magic-nix-cache/src/telemetry.rs
-[z2n]: https://zero-to-nix.com
-[z2ncache]: https://zero-to-nix.com/concepts/caching#binary-caches
-[zhaofeng]: https://github.com/zhaofengli

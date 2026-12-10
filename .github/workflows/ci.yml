@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: DeterminateSystems/determinate-nix-action@v3
-      - uses: DeterminateSystems/magic-nix-cache-action@v15
+      - uses: ./
 
       - name: Check shell scripts
         run: |
@@ -102,8 +102,43 @@ jobs:
         with:
           _internal-strict-mode: true
 
+  run-systems-dependabot:
+    if: github.actor == 'dependabot[bot]'
+    needs: build
+    name: "Test (dependabot): x86_64-linux gha:no-preference,fhc:no-preference,id:write,determinate:false"
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: "write"
+      contents: "read"
+    env:
+      ACTIONS_STEP_DEBUG: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@v23
+        with:
+          determinate: false
+          extra-conf: |
+            narinfo-cache-negative-ttl = 0
+      - name: Cache the store
+        uses: ./
+        with:
+          _internal-strict-mode: true
+          listen: 127.0.0.1:0
+          startup-notification-port: 0
+          use-gha-cache: "no-preference"
+          use-flakehub: "no-preference"
+      - name: Check the cache for liveness
+        env:
+          EXPECT_FLAKEHUB: "true"
+          EXPECT_GITHUB_CACHE: "false"
+        run: |
+          .github/workflows/cache-test.sh
+
   run-systems:
-    if: github.event_name == 'merge_group'
+    if: github.event_name == 'merge_group' && github.actor != 'dependabot[bot]'
     needs: build
     name: "Test: ${{ matrix.systems.nix-system }} gha:${{matrix.use-gha-cache}},fhc:${{matrix.use-flakehub}},id:${{matrix.id-token}},determinate:${{matrix.determinate}}"
     runs-on: "${{ matrix.systems.runner }}"
@@ -179,7 +214,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    needs: run-systems
+    needs: [run-systems-dependabot, run-systems]
     if: always()
     steps:
       - run: "true"
