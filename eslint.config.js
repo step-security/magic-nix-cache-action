@@ -2,6 +2,9 @@ import github from "eslint-plugin-github";
 import globals from "globals";
 
 export default [
+  {
+    ignores: [".github/**", ".pre-commit-config.yaml"],
+  },
   github.getFlatConfigs().recommended,
   ...github.getFlatConfigs().typescript,
   {
