@@ -36,7 +36,7 @@
     "axios": "^1.22.0"
   },
   "devDependencies": {
-    "@trivago/prettier-plugin-sort-imports": "^4.3.0",
+    "@trivago/prettier-plugin-sort-imports": "^6.0.3",
     "@types/node": "^20.19.43",
     "@types/uuid": "^9.0.8",
     "@vercel/ncc": "^0.38.4",
