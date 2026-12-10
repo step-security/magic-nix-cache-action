@@ -28,18 +28,16 @@ export async function warnOnMnc(): Promise<void> {
         const line = lines[lineIdx];
 
         if (
-          line
-            .toLowerCase()
-            .includes("determinatesystems/magic-nix-cache-action")
+          line.toLowerCase().includes("step-security/magic-nix-cache-action")
         ) {
           const actionPosition = line
             .toLowerCase()
-            .indexOf("determinatesystems/magic-nix-cache-action");
+            .indexOf("step-security/magic-nix-cache-action");
           const actionPositionEnd =
-            actionPosition + "determinatesystems/magic-nix-cache-action".length;
+            actionPosition + "step-security/magic-nix-cache-action".length;
 
           const newLine = line.replace(
-            /DeterminateSystems\/magic-nix-cache-action/gi,
+            /step-security\/magic-nix-cache-action/gi,
             "DeterminateSystems/flakehub-cache-action",
           );
           log.warning(
